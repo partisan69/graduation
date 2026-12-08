@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>북평고등학교 제76회 졸업식 안내</title>
+<style>
+  @font-face {
+    font-family: 'GmarketSans';
+    src: local('GmarketSansLight'),
+         local('Gmarket Sans Light'),
+         url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'GmarketSans';
+    src: local('GmarketSansMedium'),
+         local('Gmarket Sans Medium'),
+         url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'GmarketSans';
+    src: local('GmarketSansBold'),
+         local('Gmarket Sans Bold'),
+         url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'GmarketSans', 'Malgun Gothic', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background-color: #0b192c;
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  /* 고정 배경 이미지 및 가독성 오버레이 */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    background: 
+      linear-gradient(160deg, rgba(11, 25, 44, 0.88) 0%, rgba(18, 42, 74, 0.80) 50%, rgba(11, 25, 44, 0.92) 100%),
+      url('bg_img.jpg') center/cover no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* 상단 고정 내비게이션 바 */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(11, 25, 44, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand img {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .brand span {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: 0.02em;
+  }
+
+  /* 오직 BGM 제어 버튼 */
+  .bgm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: rgba(251, 191, 36, 0.12);
+    color: #fde68a;
+    transition: all 0.2s ease;
+  }
+
+  .bgm-btn.playing {
+    background: #fbbf24;
+    color: #0b192c;
+    border-color: #fbbf24;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+  }
+
+  /* 메인 콘텐츠 컨테이너 */
+  .container {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 28px 18px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* 1. 표지 히어로 섹션 */
+  .hero-card {
+    text-align: center;
+    padding: 36px 20px;
+    border-radius: 22px;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: 0.16em;
+    padding: 6px 14px;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 50px;
+    background: rgba(251, 191, 36, 0.08);
+    margin-bottom: 18px;
+  }
+
+  .hero-title {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-date {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fbbf24;
+    margin-bottom: 10px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: #cbd5e1;
+    word-break: keep-all;
+  }
+
+  /* 공통 섹션 카드 */
+  .section-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.45);
+  }
+
+  .section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: 0.06em;
+  }
+
+  .section-meta {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  /* 2. 식순 리스트 */
+  .order-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .order-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .order-num {
+    flex-shrink: 0;
+    width: 34px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fbbf24;
+  }
+
+  .order-content {
+    flex: 1;
+  }
+
+  .order-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+  }
+
+  .order-sub {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+
+  /* 3. 교가 가사 섹션 */
+  .anthem-box {
+    text-align: center;
+    padding: 18px 14px;
+    border-radius: 14px;
+    background: rgba(251, 191, 36, 0.06);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+  }
+
+  .anthem-line {
+    font-size: 16px;
+    font-weight: 500;
+    color: #f8fafc;
+    margin-bottom: 10px;
+    word-break: keep-all;
+  }
+
+  .anthem-line:last-child {
+    margin-bottom: 0;
+  }
+
+  .anthem-line.highlight {
+    font-weight: 700;
+    color: #fde68a;
+    margin-top: 4px;
+  }
+
+  /* 하단 푸터 */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-layer"></div>
+
+  <!-- 오직 배경음악(bgm.mp3)만 연결 -->
+  <audio id="audio-bgm" src="bgm.mp3" loop preload="auto"></audio>
+
+  <!-- 상단 고정 헤더 -->
+  <header class="top-bar">
+    <div class="brand">
+      <img src="logo.png" alt="북평고 교표" onerror="this.style.display='none'">
+      <span>북평고등학교</span>
+    </div>
+    <button type="button" class="bgm-btn" id="bgmToggleBtn" onclick="toggleBgm()">
+      <span id="bgmIcon">♪</span>
+      <span id="bgmText">BGM 재생</span>
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- 표지 카드 -->
+    <section class="hero-card">
+      <div class="hero-badge">THE 76TH GRADUATION CEREMONY</div>
+      <h1 class="hero-title">북평고등학교<br>제76회 졸업식</h1>
+      <p class="hero-date">2027년 1월 6일(수)</p>
+      <p class="hero-sub">졸업생 여러분의 빛나는 새로운 출발을 진심으로 축하합니다.</p>
+    </section>
+
+    <!-- 식순 안내 카드 -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">졸업식 식순</h2>
+        <span class="section-meta">모바일 안내</span>
+      </div>
+      <ul class="order-list">
+        <li class="order-item">
+          <span class="order-num">01</span>
+          <div class="order-content">
+            <div class="order-name">개식사</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">02</span>
+          <div class="order-content">
+            <div class="order-name">국민의례</div>
+            <div class="order-sub">· 국기에 대한 경례 · 애국가 제창 · 순국선열에 대한 묵념</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">03</span>
+          <div class="order-content">
+            <div class="order-name">학사보고</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">04</span>
+          <div class="order-content">
+            <div class="order-name">졸업장 수여</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">05</span>
+          <div class="order-content">
+            <div class="order-name">상장 및 장학금 수여</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">06</span>
+          <div class="order-content">
+            <div class="order-name">학교장 회고사</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">07</span>
+          <div class="order-content">
+            <div class="order-name">교가 제창</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">08</span>
+          <div class="order-content">
+            <div class="order-name">폐식사</div>
+          </div>
+        </li>
+        <li class="order-item">
+          <span class="order-num">09</span>
+          <div class="order-content">
+            <div class="order-name">기념촬영</div>
+            <div class="order-sub">· 졸업생 학급별 단체사진 촬영</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 교가 가사 카드 -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">북평고등학교 교가</h2>
+        <span class="section-meta">진인택 작사 / 이흥열 작곡</span>
+      </div>
+      <div class="anthem-box">
+        <p class="anthem-line">근역을 굽어보는 태백산록에</p>
+        <p class="anthem-line">아득한 서라벌의 영기 감도는</p>
+        <p class="anthem-line">여기 선 우리 학교 학문의 전당</p>
+        <p class="anthem-line">아아 동해 바다 저 멀리 해가 솟는다</p>
+        <p class="anthem-line highlight">북고 충의와 용감의 우리 북고</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      북평고등학교 · bukpyeong.gwe.hs.kr
+    </footer>
+
+  </main>
+
+<script>
+  const bgm = document.getElementById('audio-bgm');
+  const bgmBtn = document.getElementById('bgmToggleBtn');
+  const bgmText = document.getElementById('bgmText');
+  let userStopped = false;
+
+  function updateBgmUI(isPlaying) {
+    if (isPlaying) {
+      bgmBtn.classList.add('playing');
+      bgmText.textContent = 'BGM 재생 중';
+    } else {
+      bgmBtn.classList.remove('playing');
+      bgmText.textContent = 'BGM 재생';
+    }
+  }
+
+  function playBgm() {
+    if (!bgm) return;
+    bgm.play().then(() => {
+      updateBgmUI(true);
+    }).catch(() => {
+      updateBgmUI(false);
+    });
+  }
+
+  function toggleBgm() {
+    if (!bgm) return;
+    if (bgm.paused) {
+      userStopped = false;
+      playBgm();
+    } else {
+      userStopped = true;
+      bgm.pause();
+      updateBgmUI(false);
+    }
+  }
+
+  // 페이지 로드 시 자동 재생 시도 및 모바일 첫 터치 시 자동 재생 활성화
+  window.addEventListener('DOMContentLoaded', () => {
+    playBgm();
+  });
+
+  document.addEventListener('touchstart', function initOnTouch() {
+    if (!userStopped && bgm && bgm.paused) {
+      playBgm();
+    }
+    document.removeEventListener('touchstart', initOnTouch);
+  }, { passive: true });
+</script>
+</body>
+</html>
