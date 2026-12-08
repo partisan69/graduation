@@ -278,6 +278,122 @@
     margin-top: 4px;
   }
 
+  /* 4. 학교 연혁 리스트 */
+  .history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .history-date {
+    flex-shrink: 0;
+    width: 92px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: 0.02em;
+  }
+
+  .history-desc {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #f1f5f9;
+    word-break: keep-all;
+    line-height: 1.45;
+  }
+
+  /* 5. 교직원 및 학생 현황 테이블 */
+  .sub-section {
+    margin-bottom: 20px;
+  }
+
+  .sub-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .sub-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fde68a;
+    margin-bottom: 10px;
+    padding-left: 8px;
+    border-left: 3px solid #fbbf24;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .status-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 12px;
+    word-break: keep-all;
+  }
+
+  .status-table th,
+  .status-table td {
+    padding: 9px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    line-height: 1.35;
+  }
+
+  .status-table th:last-child,
+  .status-table td:last-child {
+    border-right: none;
+  }
+
+  .status-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .status-table thead th {
+    background: rgba(251, 191, 36, 0.14);
+    color: #fde68a;
+    font-weight: 700;
+  }
+
+  .status-table tbody th {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+
+  .status-table td {
+    color: #f8fafc;
+    font-weight: 300;
+  }
+
+  .status-table tr.total-row th,
+  .status-table tr.total-row td {
+    background: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    font-weight: 700;
+  }
+
+  .status-table .col-total {
+    font-weight: 700;
+    color: #fde68a;
+  }
+
   /* 하단 푸터 */
   .footer {
     text-align: center;
@@ -403,6 +519,142 @@
       </div>
     </section>
 
+    <!-- 1. 학교 연혁 카드 -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">1. 학교 연혁</h2>
+        <span class="section-meta">HISTORY</span>
+      </div>
+      <ul class="history-list">
+        <li class="history-item">
+          <span class="history-date">1946. 12. 10.</span>
+          <span class="history-desc">북평중학교(6년제) 설립 인가</span>
+        </li>
+        <li class="history-item">
+          <span class="history-date">1951. 08. 31.</span>
+          <span class="history-desc">북평고등학교로 교명 변경(중·고 분리 6학급)</span>
+        </li>
+        <li class="history-item">
+          <span class="history-date">1961. 03. 08.</span>
+          <span class="history-desc">북평여자고등학교 분리, 북평중학교와 병설</span>
+        </li>
+        <li class="history-item">
+          <span class="history-date">1976. 09. 01.</span>
+          <span class="history-desc">중·고 병설에서 중학교 분리(18학급)</span>
+        </li>
+        <li class="history-item">
+          <span class="history-date">2026. 03. 03.</span>
+          <span class="history-desc">신입생 입학식(입학생 174명)</span>
+        </li>
+        <li class="history-item">
+          <span class="history-date">2026. 09. 01.</span>
+          <span class="history-desc">제36대 서순원 교장 취임</span>
+        </li>
+        <li class="history-item">
+          <span class="history-date">2027. 01. 06.</span>
+          <span class="history-desc">제76회 졸업식(졸업생 175명, 누계: 17,556명)</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. 교직원 및 학생 현황 카드 -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">2. 교직원 및 학생 현황</h2>
+        <span class="section-meta">단위: 명</span>
+      </div>
+
+      <!-- 가. 교직원 현황 -->
+      <div class="sub-section">
+        <h3 class="sub-title">가. 교직원 현황</h3>
+        <div class="table-wrap">
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>교장</th>
+                <th>교감</th>
+                <th>교사</th>
+                <th>행정직</th>
+                <th>교육<br>공무직</th>
+                <th>특수운영직<br>및 기타</th>
+                <th>계</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>남</th>
+                <td>1</td>
+                <td>1</td>
+                <td>19</td>
+                <td>1</td>
+                <td>-</td>
+                <td>4</td>
+                <td class="col-total">26</td>
+              </tr>
+              <tr>
+                <th>여</th>
+                <td>-</td>
+                <td>-</td>
+                <td>28</td>
+                <td>4</td>
+                <td>11</td>
+                <td>2</td>
+                <td class="col-total">45</td>
+              </tr>
+              <tr class="total-row">
+                <th>계</th>
+                <td>1</td>
+                <td>1</td>
+                <td>47</td>
+                <td>5</td>
+                <td>11</td>
+                <td>6</td>
+                <td>71</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 나. 학생 현황 -->
+      <div class="sub-section">
+        <h3 class="sub-title">나. 학생 현황</h3>
+        <div class="table-wrap">
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>1학년</th>
+                <th>2학년</th>
+                <th>3학년</th>
+                <th>특수학급</th>
+                <th>계</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>학급수</th>
+                <td>7</td>
+                <td>7</td>
+                <td>7</td>
+                <td>1</td>
+                <td class="col-total">22(1)</td>
+              </tr>
+              <tr class="total-row">
+                <th>학생수</th>
+                <td>172</td>
+                <td>165</td>
+                <td>175</td>
+                <td>(0/1/5)</td>
+                <td>512(6)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       북평고등학교 · bukpyeong.gwe.hs.kr
     </footer>
@@ -460,3 +712,4 @@
 </script>
 </body>
 </html>
+```[cite: 2]
